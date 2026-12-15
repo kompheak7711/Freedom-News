@@ -27,20 +27,20 @@ export default async function ForYouPage({ params }: { params: Promise<{ locale:
   const outlets = [...OUTLETS].sort((a, b) => a.name.localeCompare(b.name)).map((o) => ({ id: o.id, name: o.name }));
 
   return (
-    <div className="space-y-8">
-      <header>
-        <h1 className="text-3xl font-black tracking-tight">{t("forYou.title")}</h1>
-        <p className="mt-2 text-muted">{t("forYou.subtitle")}</p>
+    <div className="space-y-10">
+      <header className="max-w-2xl">
+        <h1 className="display text-[2.25rem] font-semibold text-balance md:text-[3rem]">{t("forYou.title")}</h1>
+        <p className="mt-3 text-lg leading-relaxed text-muted">{t("forYou.subtitle")}</p>
       </header>
       <FollowEditor initial={prefs} outlets={outlets} />
       <section>
         <SectionHeading title={t("forYou.stories")} />
         {!hasPrefs(prefs) ? (
-          <p className="card p-8 text-center text-muted">{t("forYou.empty")}</p>
+          <p className="empty p-10">{t("forYou.empty")}</p>
         ) : stories.length === 0 ? (
-          <p className="card p-8 text-center text-muted">{t("forYou.noMatches")}</p>
+          <p className="empty p-10">{t("forYou.noMatches")}</p>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {stories.map((story) => (
               <StoryCard key={story.id} story={story} />
             ))}

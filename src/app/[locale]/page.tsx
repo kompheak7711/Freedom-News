@@ -34,34 +34,40 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     .slice(0, 3);
 
   return (
-    <div className="space-y-10">
-      {feed.demo && (
-        <p className="rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-          {t("home.demoBanner")}
-        </p>
-      )}
+    <div className="space-y-12 md:space-y-16">
+      <div className="space-y-3">
+        {feed.demo && (
+          <p className="rounded-full border border-amber-400/70 bg-amber-50 px-4 py-1.5 text-sm text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/60 dark:text-amber-200">
+            {t("home.demoBanner")}
+          </p>
+        )}
 
-      <p className="flex flex-wrap gap-x-3 text-xs text-muted">
-        <span>{t("home.feedStats", { articles: feed.articleCount, outlets: OUTLETS.length })}</span>
-        <span>
-          {t("home.updated", { time: "" })}
-          <TimeAgo iso={feed.generatedAt} />
-        </span>
-        {feed.failedSources.length > 0 && <span>{t("home.feedsUnavailable", { count: feed.failedSources.length })}</span>}
-      </p>
+        <p className="tabular flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+          <span className="inline-flex items-center gap-2">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            {t("home.feedStats", { articles: feed.articleCount, outlets: OUTLETS.length })}
+          </span>
+          <span aria-hidden="true" className="text-line">/</span>
+          <span>
+            {t("home.updated", { time: "" })}
+            <TimeAgo iso={feed.generatedAt} />
+          </span>
+          {feed.failedSources.length > 0 && <span>{t("home.feedsUnavailable", { count: feed.failedSources.length })}</span>}
+        </p>
+      </div>
 
       {!hero ? (
-        <p className="card p-8 text-center text-muted">{t("home.empty")}</p>
+        <p className="empty p-10">{t("home.empty")}</p>
       ) : (
         <>
-          <section className="grid gap-6 lg:grid-cols-3">
-            <div className="space-y-6 lg:col-span-2">
+          <section className="-mt-6 grid gap-6 md:-mt-10 lg:grid-cols-3 lg:gap-8">
+            <div className="space-y-10 lg:col-span-2">
               <h2 className="sr-only">{t("home.topStory")}</h2>
               <StoryCard story={hero} variant="hero" />
               {grid.length > 0 && (
                 <section>
                   <SectionHeading title={t("home.latest")} />
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid gap-5 sm:grid-cols-2">
                     {grid.map((story) => (
                       <StoryCard key={story.id} story={story} />
                     ))}
@@ -71,8 +77,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
             <div className="space-y-6">
               <DailyBriefing stories={briefing} />
-              <section className="card p-4">
-                <SectionHeading title={t("home.topNews")} />
+              <section className="panel px-5 pt-4 pb-2">
+                <h2 className="kicker text-ink">{t("home.topNews")}</h2>
                 <div>
                   {topList.map((story, i) => (
                     <StoryCard key={story.id} story={story} variant="row" rank={i + 2} />
@@ -83,11 +89,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </section>
 
           {blindspots.length > 0 && (
-            <section className="rounded-xl border border-line bg-soft p-4 md:p-6">
+            <section className="rounded-[1.375rem] border border-line bg-soft px-4 pt-5 pb-5 md:px-8 md:pt-7 md:pb-8">
               <SectionHeading title={t("home.blindspotSection")} href="/blindspot" linkLabel={t("blindspot.viewFeed")}>
                 {t("blindspot.subtitle")}
               </SectionHeading>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {blindspots.map((story) => (
                   <StoryCard key={story.id} story={story} />
                 ))}
@@ -110,8 +116,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </section>
           ))}
 
-          <p className="text-center text-sm text-muted">
-            <Link href="/sources" className="hover:underline">
+          <p className="[text-align:center] text-sm text-muted">
+            <Link href="/sources" className="link tap">
               {t("nav.sources")}
             </Link>
           </p>

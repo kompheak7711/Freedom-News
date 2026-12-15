@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Inter, Kantumruy_Pro } from "next/font/google";
+import { Geist, Kantumruy_Pro, Newsreader } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
@@ -10,7 +10,10 @@ import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/seo";
 import "../globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Latin: Geist for interface and text, Newsreader (a serif drawn for news
+// reading, with optical sizes) for headlines and the wordmark.
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap", style: ["normal", "italic"], axes: ["opsz"] });
 // Khmer script: Kantumruy Pro carries both Khmer and Latin glyphs, so the Khmer
 // edition can use one face for mixed text.
 const kantumruy = Kantumruy_Pro({ subsets: ["khmer", "latin"], variable: "--font-khmer", display: "swap" });
@@ -37,7 +40,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
-    <html lang={locale} className={`${inter.variable} ${kantumruy.variable}`}>
+    <html lang={locale} className={`${geist.variable} ${newsreader.variable} ${kantumruy.variable}`}>
       <body className="min-h-screen antialiased">
         <NextIntlClientProvider>
           <a href="#main" className="skip-link">
@@ -46,7 +49,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Suspense>
             <Header />
           </Suspense>
-          <main id="main" className="container-page py-6">
+          <main id="main" className="container-page py-6 md:py-8">
             {children}
           </main>
           <Suspense>

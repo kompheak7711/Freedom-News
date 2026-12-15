@@ -20,11 +20,11 @@ export async function ArticleRow({ article }: { article: Article }) {
   const textLang = translated || isKhmerText(title) ? "km" : "en";
   const lang = textLang !== locale ? textLang : undefined;
   return (
-    <li className="flex gap-3 border-b border-line py-3 last:border-b-0">
-      <OutletAvatar name={name} />
+    <li className="flex gap-3.5 border-b border-line py-4 last:border-b-0">
+      <OutletAvatar name={name} size={32} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-          <span className="font-medium text-ink">{name}</span>
+          <span className="font-semibold text-ink">{name}</span>
           {source && <BiasLabel bias={source.bias} compact />}
           <TimeAgo iso={article.publishedAt} />
           {locale === "km" && textLang === "en" && (
@@ -37,7 +37,7 @@ export async function ArticleRow({ article }: { article: Article }) {
           href={article.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 block font-semibold hover:underline"
+          className="headline link mt-0.5 block py-1 text-[1.0625rem] font-semibold max-md:min-h-11"
           lang={lang}
           title={t("common.articleFrom", { outlet: name })}
         >

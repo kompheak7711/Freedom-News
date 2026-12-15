@@ -17,8 +17,8 @@ export function StoryImage({ story, className = "" }: { story: Story; className?
     );
   }
   return (
-    <div className={`placeholder-${story.category} flex h-full w-full items-end p-3 ${className}`} aria-hidden="true">
-      <span className="text-3xl font-black uppercase tracking-tight text-white/30">{story.category.slice(0, 1)}</span>
+    <div className={`placeholder placeholder-${story.category} flex h-full w-full items-end p-3 ${className}`} aria-hidden="true">
+      <span className="font-serif text-4xl leading-none font-medium italic" lang="en">{story.category.slice(0, 1).toUpperCase()}</span>
     </div>
   );
 }
@@ -34,10 +34,10 @@ export async function StoryCard({ story, variant = "grid", rank }: { story: Stor
   const region = story.regions[0];
 
   const meta = (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-muted">
       <CategoryTag category={story.category} small />
-      {region && <span>{t(`locations.${region}` as "locations.KH")}</span>}
-      <span aria-hidden="true">·</span>
+      {region && <span className="font-medium text-ink">{t(`locations.${region}` as "locations.KH")}</span>}
+      <span aria-hidden="true" className="text-line">/</span>
       <TimeAgo iso={story.lastUpdated} />
       {story.blindspot && <BlindspotBadge side={story.blindspot} small />}
       {text.fallback && (
@@ -49,7 +49,7 @@ export async function StoryCard({ story, variant = "grid", rank }: { story: Stor
   );
 
   const coverageLine = (
-    <p className="text-xs text-muted">
+    <p className="tabular text-xs text-muted">
       {dominant
         ? `${t("coverage.sources", { count: sources })} · ${t("coverage.dominant", { pct: dominant.pct, side: t(`bias.${dominant.side}`).toLowerCase() })}`
         : t("coverage.sources", { count: sources })}
@@ -58,36 +58,38 @@ export async function StoryCard({ story, variant = "grid", rank }: { story: Stor
 
   if (variant === "hero") {
     return (
-      <article className="card overflow-hidden md:grid md:grid-cols-5">
-        <Link href={href} className="story-image block aspect-[16/9] md:col-span-3 md:aspect-auto md:min-h-[22rem]">
-          <StoryImage story={story} />
-        </Link>
-        <div className="flex flex-col gap-3 p-5 md:col-span-2">
-          {meta}
-          <h2 className="headline text-2xl font-bold md:text-3xl" lang={lang}>
-            <Link href={href} className="hover:underline">
-              {text.headline}
-            </Link>
-          </h2>
-          <p className="line-clamp-3 text-sm text-muted md:text-base" lang={lang}>
-            {text.summary}
-          </p>
-          <div className="mt-auto space-y-2">
-            <CoverageBar coverage={story.coverage} size="md" />
-            {coverageLine}
+      <div className="bezel lift">
+        <article className="card overflow-hidden md:grid md:grid-cols-12">
+          <Link href={href} className="story-image aspect-[16/9] md:col-span-6 md:aspect-auto md:min-h-[22rem]" tabIndex={-1} aria-hidden="true">
+            <StoryImage story={story} />
+          </Link>
+          <div className="flex flex-col gap-3 p-5 md:col-span-6 md:p-7">
+            {meta}
+            <h2 className="headline text-[1.75rem] font-semibold text-balance md:text-[2rem] xl:text-[2.25rem]" lang={lang}>
+              <Link href={href} className="link">
+                {text.headline}
+              </Link>
+            </h2>
+            <p className="line-clamp-3 text-[0.9375rem] leading-relaxed text-muted md:text-base" lang={lang}>
+              {text.summary}
+            </p>
+            <div className="mt-auto space-y-2 pt-3">
+              <CoverageBar coverage={story.coverage} size="md" />
+              {coverageLine}
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     );
   }
 
   if (variant === "row") {
     return (
-      <article className="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
-        {rank !== undefined && <span className="w-6 shrink-0 text-lg font-black text-muted">{rank}</span>}
+      <article className="lift flex items-start gap-3 border-b border-line py-3.5 last:border-b-0">
+        {rank !== undefined && <span className="tabular w-6 shrink-0 font-serif text-xl leading-6 font-medium text-muted">{rank}</span>}
         <div className="min-w-0 flex-1">
-          <h3 className="headline text-base font-semibold" lang={lang}>
-            <Link href={href} className="hover:underline">
+          <h3 className="headline text-[1.0625rem] font-semibold" lang={lang}>
+            <Link href={href} className="link">
               {text.headline}
             </Link>
           </h3>
@@ -96,7 +98,7 @@ export async function StoryCard({ story, variant = "grid", rank }: { story: Stor
             {story.blindspot && <BlindspotBadge side={story.blindspot} small />}
           </div>
         </div>
-        <Link href={href} className="story-image hidden h-16 w-24 shrink-0 overflow-hidden rounded sm:block">
+        <Link href={href} className="story-image hidden h-16 w-24 shrink-0 rounded-lg sm:block" tabIndex={-1} aria-hidden="true">
           <StoryImage story={story} />
         </Link>
       </article>
@@ -105,14 +107,14 @@ export async function StoryCard({ story, variant = "grid", rank }: { story: Stor
 
   if (variant === "compact") {
     return (
-      <article className="card flex gap-3 p-3">
-        <Link href={href} className="story-image h-20 w-28 shrink-0 overflow-hidden rounded">
+      <article className="card lift flex gap-3 p-3">
+        <Link href={href} className="story-image h-20 w-28 shrink-0 rounded-lg" tabIndex={-1} aria-hidden="true">
           <StoryImage story={story} />
         </Link>
         <div className="min-w-0 flex-1">
           {meta}
-          <h3 className="headline mt-1 line-clamp-2 text-sm font-semibold" lang={lang}>
-            <Link href={href} className="hover:underline">
+          <h3 className="headline mt-1.5 line-clamp-2 text-[0.9375rem] font-semibold" lang={lang}>
+            <Link href={href} className="link">
               {text.headline}
             </Link>
           </h3>
@@ -125,18 +127,18 @@ export async function StoryCard({ story, variant = "grid", rank }: { story: Stor
   }
 
   return (
-    <article className="card flex flex-col overflow-hidden transition hover:border-muted">
-      <Link href={href} className="story-image block aspect-[16/9]">
+    <article className="card lift flex flex-col overflow-hidden">
+      <Link href={href} className="story-image m-1.5 mb-0 aspect-[16/9] rounded-[0.75rem]" tabIndex={-1} aria-hidden="true">
         <StoryImage story={story} />
       </Link>
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex flex-1 flex-col gap-2.5 p-4 pt-3.5">
         {meta}
-        <h3 className="headline text-lg font-semibold" lang={lang}>
-          <Link href={href} className="hover:underline">
+        <h3 className="headline text-[1.1875rem] font-semibold" lang={lang}>
+          <Link href={href} className="link">
             {text.headline}
           </Link>
         </h3>
-        <div className="mt-auto space-y-1.5 pt-2">
+        <div className="mt-auto space-y-1.5 pt-3">
           <CoverageBar coverage={story.coverage} size="sm" />
           {coverageLine}
         </div>

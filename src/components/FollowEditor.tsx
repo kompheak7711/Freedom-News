@@ -36,16 +36,16 @@ export function FollowEditor({ initial, outlets }: { initial: Prefs; outlets: Ou
   }
 
   return (
-    <div className="card p-4 md:p-5">
+    <div className="card p-5 md:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted">{t("followingCount", { topics: prefs.topics.length, outlets: prefs.outlets.length })}</p>
         {(prefs.topics.length > 0 || prefs.outlets.length > 0) && (
-          <button type="button" className="text-sm font-semibold text-accent hover:underline" onClick={() => save({ topics: [], outlets: [] })} disabled={pending}>
+          <button type="button" className="link tap text-sm font-semibold text-accent" onClick={() => save({ topics: [], outlets: [] })} disabled={pending}>
             {t("clear")}
           </button>
         )}
       </div>
-      <h2 className="mt-4 mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("topics")}</h2>
+      <h2 className="kicker mt-5 mb-3">{t("topics")}</h2>
       <div className="flex flex-wrap gap-2">
         {CATEGORIES.map((c) => {
           const on = prefs.topics.includes(c);
@@ -57,7 +57,7 @@ export function FollowEditor({ initial, outlets }: { initial: Prefs; outlets: Ou
           );
         })}
       </div>
-      <h2 className="mt-5 mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("outlets")}</h2>
+      <h2 className="kicker mt-6 mb-3">{t("outlets")}</h2>
       <div className="flex flex-wrap gap-2">
         {outlets.map((o) => {
           const on = prefs.outlets.includes(o.id);
@@ -69,7 +69,7 @@ export function FollowEditor({ initial, outlets }: { initial: Prefs; outlets: Ou
           );
         })}
       </div>
-      <p className="mt-4 text-xs text-muted">{t("savedLocally")}</p>
+      <p className="mt-5 border-t border-line pt-4 text-xs text-muted">{t("savedLocally")}</p>
     </div>
   );
 }

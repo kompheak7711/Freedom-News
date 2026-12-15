@@ -1,32 +1,55 @@
 @import "tailwindcss";
 
+/*
+ * Design settings. Every page reads these, so the look changes here first.
+ *
+ * The three side colours (left, center, right) mean one thing only: the
+ * political side of an outlet. They share one luminance (about 0.156), so no
+ * side looks stronger than another, and the same values work in light and
+ * dark: white text on each passes 4.5:1 and each passes 3:1 on both page
+ * backgrounds. Do not reuse them for anything else.
+ */
 :root {
-  --background: #f4f3ef;
+  --background: #f6f4ef;
   --card: #ffffff;
-  --foreground: #16181d;
-  --muted: #5d6066;
-  --border: #e3e0d8;
-  --soft: #ece9e1;
-  --left: #2f5fb3;
-  --center: #6b6b6b;
-  --right: #c0392b;
-  --accent: #1f6f5b;
+  --foreground: #141518;
+  --muted: #5b5e64;
+  --border: #e4e0d6;
+  --soft: #eeebe3;
+  --left: #3e6bc6;
+  --center: #6f6f6f;
+  --right: #c63e33;
+  --accent: #17614f;
   --ink-inverse: #ffffff;
+  --hairline: rgb(20 21 24 / 0.09);
+  --shell: rgb(20 21 24 / 0.035);
+  --shadow: 0 1px 2px rgb(20 21 24 / 0.04), 0 12px 32px -18px rgb(20 21 24 / 0.18);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --ph-a: #ebe7de;
+  --ph-b: #dad4c7;
+  --ph-ink: rgb(20 21 24 / 0.22);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #111214;
-    --card: #1a1c1f;
-    --foreground: #ececec;
-    --muted: #a6a9ae;
-    --border: #2b2e33;
-    --soft: #232529;
-    --left: #3f6fc4;
-    --center: #6b6b6b;
-    --right: #c9443f;
-    --accent: #3fae8f;
-    --ink-inverse: #111214;
+    --background: #0f1012;
+    --card: #17191c;
+    --foreground: #ecebe7;
+    --muted: #a3a6ab;
+    --border: #2a2d32;
+    --soft: #202226;
+    --accent: #5cc4a4;
+    --ink-inverse: #0f1012;
+    --hairline: rgb(255 255 255 / 0.08);
+    --shell: rgb(255 255 255 / 0.025);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -20px rgb(0 0 0 / 0.6);
+    --highlight: inset 0 1px 0 rgb(255 255 255 / 0.05);
+    --ph-a: #24272c;
+    --ph-b: #1a1c20;
+    --ph-ink: rgb(255 255 255 / 0.16);
+    color-scheme: dark;
   }
 }
 
@@ -42,7 +65,8 @@
   --color-right: var(--right);
   --color-accent: var(--accent);
   --color-inverse: var(--ink-inverse);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
   --font-khmer: var(--font-khmer), "Noto Sans Khmer", "Khmer OS System", "Khmer OS", sans-serif;
 }
 
@@ -54,7 +78,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 /*
@@ -62,10 +92,24 @@ body {
  * above it, so it needs taller lines than Latin and must never sit in a
  * fixed-height box. The Khmer edition switches the whole page to a Khmer
  * font; English pages use [lang="km"] for Khmer snippets (article titles).
+ * These rules are unlayered, so they win over every Tailwind utility: no
+ * utility can lower a Khmer line height, space out Khmer letters, set them in
+ * capitals or slant them.
  */
 html[lang="km"] body,
 [lang="km"] {
   font-family: var(--font-khmer);
+  line-height: 1.8;
+}
+
+:lang(km) {
+  letter-spacing: normal;
+  text-transform: none;
+  font-style: normal;
+}
+
+/* Blocks set the line height; inline text inherits it from its block. */
+:lang(km):not(a, span, time, em, strong, b, i, small, abbr, svg, path, circle) {
   line-height: 1.8;
 }
 
@@ -74,7 +118,9 @@ html[lang="km"] h2,
 html[lang="km"] h3,
 [lang="km"] h1,
 [lang="km"] h2,
-[lang="km"] h3 {
+[lang="km"] h3,
+:lang(km):is(h1, h2, h3, .headline),
+:lang(km):is(h1, h2, h3, .headline) :is(a, span) {
   line-height: 1.55;
 }
 
@@ -86,10 +132,81 @@ html[lang="km"] .btn,
   padding-bottom: 0.3rem;
 }
 
-/* Latin headlines can be tighter. */
-html[lang="en"] .headline {
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+/* English text inside the Khmer edition keeps the Latin faces. */
+html[lang="km"] [lang="en"]:not(.headline, .display, .reading, .wordmark) {
+  font-family: var(--font-sans);
+}
+
+/* Latin headlines: an editorial serif, set a little tighter. */
+.headline,
+.display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+html[lang="en"] .headline,
+html[lang="en"] .display,
+[lang="en"] .headline {
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+}
+
+/* Khmer headlines keep the Khmer face, set heavier instead of in a serif. */
+.headline:lang(km),
+.display:lang(km),
+.reading:lang(km) {
+  font-family: var(--font-khmer);
+}
+
+/* Focus: one ring for every control, offset so it shows on any background. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /*
@@ -104,6 +221,70 @@ html[lang="en"] .headline {
     padding-inline: 1rem;
   }
 
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* The name, set in type. */
+  .wordmark {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .wordmark em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* Small label above a heading. Latin only gets capitals and spacing. */
+  .kicker {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  html[lang="km"] .kicker {
+    font-size: 0.8125rem;
+  }
+
+  /*
+   * A larger touch area without a larger look: a transparent layer at least
+   * 44 x 44 px centred on the control.
+   */
+  .tap,
+  .chip,
+  .btn {
+    position: relative;
+  }
+
+  .tap::after,
+  .chip::after,
+  .btn::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+
   .chip {
     display: inline-flex;
     align-items: center;
@@ -111,15 +292,24 @@ html[lang="en"] .headline {
     border-radius: 9999px;
     border: 1px solid var(--border);
     background: var(--card);
-    padding: 0.25rem 0.75rem;
+    padding: 0.3rem 0.8rem;
     font-size: 0.8125rem;
     font-weight: 500;
     white-space: nowrap;
-    transition: background-color 120ms, border-color 120ms;
+    transition:
+      background-color 250ms var(--ease),
+      border-color 250ms var(--ease),
+      color 250ms var(--ease),
+      transform 250ms var(--ease);
   }
 
   .chip:hover {
-    border-color: var(--muted);
+    border-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  }
+
+  button.chip:active,
+  a.chip:active {
+    transform: scale(0.97);
   }
 
   .chip[data-active="true"] {
@@ -128,22 +318,55 @@ html[lang="en"] .headline {
     border-color: var(--foreground);
   }
 
+  /* Quiet tag inside story cards: the section name. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--foreground);
+    background: var(--soft);
+    border: 1px solid transparent;
+    transition: border-color 250ms var(--ease);
+  }
+
+  .tag:hover {
+    border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+  }
+
+  html[lang="km"] .tag {
+    font-size: 0.75rem;
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    border-radius: 0.5rem;
-    padding: 0.45rem 0.9rem;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    border-radius: 9999px;
+    padding: 0.45rem 1.05rem;
     font-size: 0.875rem;
     font-weight: 600;
     border: 1px solid var(--border);
     background: var(--card);
-    transition: background-color 120ms, border-color 120ms;
+    transition:
+      background-color 250ms var(--ease),
+      border-color 250ms var(--ease),
+      opacity 250ms var(--ease),
+      transform 250ms var(--ease);
   }
 
   .btn:hover {
-    border-color: var(--muted);
+    border-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
   }
 
   .btn-primary {
@@ -153,13 +376,80 @@ html[lang="en"] .headline {
   }
 
   .btn-primary:hover {
-    opacity: 0.9;
+    opacity: 0.88;
+    border-color: var(--foreground);
+  }
+
+  /* Round icon-only button (menu, search) at a full 44 px. */
+  .btn-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+  }
+
+  /* Text link with an arrow in its own small circle. */
+  .more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .more-link .arrow {
+    display: inline-flex;
+    width: 1.5rem;
+    height: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    transition: transform 300ms var(--ease);
+  }
+
+  .more-link:hover .arrow {
+    transform: translateX(2px);
   }
 
   .card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border: 1px solid var(--hairline);
+    border-radius: 1rem;
+    box-shadow: var(--shadow), var(--highlight);
+  }
+
+  /*
+   * Two-layer frame for the few blocks that lead a page (top story, Daily
+   * Briefing, story tabs, coverage details): a faint outer tray with the card
+   * set inside it.
+   */
+  .bezel {
+    border-radius: 1.375rem;
+    padding: 0.375rem;
+    background: var(--shell);
+    border: 1px solid var(--hairline);
+  }
+
+  .bezel > .card {
+    border-radius: 1rem;
+  }
+
+  /* Plain list block: hairline frame, no shadow, so rows read as one list. */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 1rem;
+  }
+
+  .empty {
+    border: 1px dashed var(--border);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--card) 60%, transparent);
+    color: var(--muted);
+    text-align: center;
   }
 
   .scroll-x {
@@ -174,18 +464,73 @@ html[lang="en"] .headline {
     display: none;
   }
 
-  .story-image {
-    background: linear-gradient(135deg, var(--soft), var(--border));
+  /* Links that only underline on hover, with a calm offset. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 250ms var(--ease);
   }
 
-  .placeholder-politics { background: linear-gradient(135deg, #3b4a6b, #1f2a44); }
-  .placeholder-world { background: linear-gradient(135deg, #2a6f6a, #163e3b); }
-  .placeholder-business { background: linear-gradient(135deg, #6b5b2e, #3d3315); }
-  .placeholder-technology { background: linear-gradient(135deg, #3f4e8a, #22295a); }
-  .placeholder-science { background: linear-gradient(135deg, #2f6b8a, #163a4c); }
-  .placeholder-health { background: linear-gradient(135deg, #8a3f5a, #4c1f30); }
-  .placeholder-sports { background: linear-gradient(135deg, #3f7a3a, #1f3f1c); }
-  .placeholder-entertainment { background: linear-gradient(135deg, #7a3f8a, #3f1f4c); }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .story-image {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--ph-a), var(--ph-b));
+  }
+
+  .story-image img {
+    transition: transform 700ms var(--ease);
+  }
+
+  .lift:hover .story-image img {
+    transform: scale(1.025);
+  }
+
+  /*
+   * Placeholders for stories without a picture. All sections share one
+   * neutral paper tone, so no placeholder borrows a side colour.
+   */
+  .placeholder {
+    background:
+      repeating-linear-gradient(135deg, transparent 0 11px, var(--hairline) 11px 12px),
+      linear-gradient(160deg, var(--ph-a), var(--ph-b));
+    color: var(--ph-ink);
+  }
+
+  .lift {
+    transition:
+      border-color 300ms var(--ease),
+      box-shadow 300ms var(--ease),
+      transform 300ms var(--ease);
+  }
+
+  .lift:hover {
+    border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Long-form summary text: a serif at about 65 to 70 characters a line. */
+  .reading {
+    max-width: 65ch;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 768px) {
+    .reading {
+      font-size: 1.1875rem;
+    }
+  }
 
   .line-clamp-2 {
     display: -webkit-box;
@@ -200,6 +545,61 @@ html[lang="en"] .headline {
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+  /* Khmer needs room above and below the clamped lines. */
+  :lang(km).line-clamp-2,
+  :lang(km).line-clamp-3 {
+    padding-block: 0.1em;
+  }
+
+  .menu-panel {
+    animation: panel-in 220ms var(--ease);
+  }
+
+  .menu-panel .menu-item {
+    animation: item-in 380ms var(--ease) both;
+  }
+
+  .menu-panel .menu-item:nth-child(2) { animation-delay: 30ms; }
+  .menu-panel .menu-item:nth-child(3) { animation-delay: 60ms; }
+  .menu-panel .menu-item:nth-child(4) { animation-delay: 90ms; }
+  .menu-panel .menu-item:nth-child(5) { animation-delay: 120ms; }
+  .menu-panel .menu-item:nth-child(6) { animation-delay: 150ms; }
+
+  /* Hamburger lines that turn into an X. */
+  .burger {
+    position: relative;
+    width: 1.125rem;
+    height: 0.75rem;
+  }
+
+  .burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition:
+      transform 350ms var(--ease),
+      opacity 200ms var(--ease);
+  }
+
+  .burger span:nth-child(1) { top: 0; }
+  .burger span:nth-child(2) { top: calc(50% - 0.75px); }
+  .burger span:nth-child(3) { top: calc(100% - 1.5px); }
+
+  [aria-expanded="true"] .burger span:nth-child(1) {
+    transform: translateY(5.25px) rotate(45deg);
+  }
+
+  [aria-expanded="true"] .burger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  [aria-expanded="true"] .burger span:nth-child(3) {
+    transform: translateY(-5.25px) rotate(-45deg);
+  }
 }
 
 .skip-link {
@@ -209,8 +609,9 @@ html[lang="en"] .headline {
   z-index: 100;
   background: var(--foreground);
   color: var(--background);
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
 }
 
 .skip-link:focus {
