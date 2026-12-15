@@ -10,12 +10,12 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.3.0",
-    "next": "15.5.28",
-    "next-intl": "^4.14.9",
-    "postgres": "^3.4.9",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "@anthropic-ai/sdk": "^1.21.0",
+    "next": "15.5.29",
+    "next-intl": "^4.17.3",
+    "postgres": "^3.4.11",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "rss-parser": "^3.13.0",
     "zod": "^4.6.7"
   },
@@ -26,9 +26,14 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.28",
+    "eslint-config-next": "15.5.29",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^5.0.5"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
   }
 }
