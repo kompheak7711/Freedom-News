@@ -38,9 +38,9 @@ export default async function BlindspotPage({ params, searchParams }: Props) {
         {missing === "left" ? t("blindspot.leftDesc") : t("blindspot.rightDesc")}
       </SectionHeading>
       {stories.length === 0 ? (
-        <p className="card p-6 text-center text-muted">{t("blindspot.empty")}</p>
+        <p className="empty p-8">{t("blindspot.empty")}</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {stories.map((story) => (
             <StoryCard key={story.id} story={story} />
           ))}
@@ -50,16 +50,16 @@ export default async function BlindspotPage({ params, searchParams }: Props) {
   );
 
   return (
-    <div className="space-y-8">
-      <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="space-y-12">
+      <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <h1 className="text-3xl font-black tracking-tight">{t("blindspot.title")}</h1>
-          <p className="mt-2 text-muted">{t("blindspot.subtitle")}</p>
-          <p className="mt-2 text-xs text-muted">{t("blindspot.about")}</p>
+          <h1 className="display text-[2.25rem] font-semibold text-balance md:text-[3rem]">{t("blindspot.title")}</h1>
+          <p className="mt-3 text-lg leading-relaxed text-muted">{t("blindspot.subtitle")}</p>
+          <p className="mt-3 max-w-xl text-xs leading-relaxed text-muted">{t("blindspot.about")}</p>
         </div>
-        <nav className="flex gap-2" aria-label={t("blindspot.title")}>
+        <nav className="flex flex-wrap gap-2" aria-label={t("blindspot.title")}>
           {tabs.map((tab) => (
-            <Link key={tab.id} href={tab.href} className="chip" data-active={(filter ?? "all") === tab.id}>
+            <Link key={tab.id} href={tab.href} className="chip min-h-10 px-4" data-active={(filter ?? "all") === tab.id} aria-current={(filter ?? "all") === tab.id ? "page" : undefined}>
               {tab.label}
             </Link>
           ))}

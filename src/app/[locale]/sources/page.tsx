@@ -27,24 +27,26 @@ export default async function SourcesPage({ params, searchParams }: Props) {
   const feedCount = (id: string) => SOURCES.filter((s) => outletOf(s) === id).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <header className="max-w-3xl">
-        <h1 className="text-3xl font-black tracking-tight">{t("sources.title")}</h1>
-        <p className="mt-3 text-sm text-muted">{t("sources.intro")}</p>
-        <p className="mt-2 text-sm text-muted">{t("sources.unratedIntro")}</p>
+        <h1 className="display text-[2.25rem] font-semibold text-balance md:text-[3rem]">{t("sources.title")}</h1>
+        <p className="mt-4 leading-relaxed text-muted">{t("sources.intro")}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{t("sources.unratedIntro")}</p>
       </header>
       <nav className="flex flex-wrap gap-2" aria-label={t("sources.filterBySide")}>
         {FILTERS.map((f) => (
-          <Link key={f} href={f === "all" ? "/sources" : `/sources?side=${f}`} className="chip" data-active={filter === f}>
+          <Link key={f} href={f === "all" ? "/sources" : `/sources?side=${f}`} className="chip min-h-10 px-4" data-active={filter === f} aria-current={filter === f ? "page" : undefined}>
+            {f !== "all" && f !== "unrated" && <span className="inline-block h-2 w-2 rounded-[2px]" style={{ background: `var(--${f})` }} aria-hidden="true" />}
+            {f === "unrated" && <span className="inline-block h-2 w-2 rounded-[2px] border border-dashed border-current" aria-hidden="true" />}
             {f === "all" ? t("sources.all") : t(`bias.${f}`)}
           </Link>
         ))}
-        <span className="self-center text-sm text-muted">{t("sources.count", { count: outlets.length })}</span>
+        <span className="tabular ml-1 self-center text-sm text-muted">{t("sources.count", { count: outlets.length })}</span>
       </nav>
-      <div className="card overflow-x-auto">
+      <div className="panel overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
+            <tr className="kicker border-b border-line text-start">
               <th className="px-3 py-3 sm:px-4">{t("sources.outlet")}</th>
               <th className="hidden px-4 py-3 sm:table-cell">{t("sources.country")}</th>
               <th className="hidden px-4 py-3 sm:table-cell">{t("sources.language")}</th>
@@ -54,9 +56,9 @@ export default async function SourcesPage({ params, searchParams }: Props) {
           </thead>
           <tbody>
             {outlets.map((s) => (
-              <tr key={s.id} className="border-b border-line last:border-b-0">
-                <td className="px-3 py-2.5 font-medium sm:px-4">
-                  <a href={s.homepage} className="hover:underline" target="_blank" rel="noopener noreferrer">
+              <tr key={s.id} className="border-b border-line transition-colors last:border-b-0 hover:bg-soft/60">
+                <td className="px-3 py-3 font-medium sm:px-4">
+                  <a href={s.homepage} className="link tap" target="_blank" rel="noopener noreferrer">
                     {s.name}
                   </a>
                   {/* On phones the country, language and feed columns fold into this line so the rating stays in view. */}
@@ -64,10 +66,10 @@ export default async function SourcesPage({ params, searchParams }: Props) {
                     {s.country} · {t(`common.lang.${s.lang ?? "en"}`)} · {t("sources.feedCount", { count: feedCount(s.id) })}
                   </span>
                 </td>
-                <td className="hidden px-4 py-2.5 text-muted sm:table-cell">{s.country}</td>
-                <td className="hidden px-4 py-2.5 text-muted sm:table-cell">{t(`common.lang.${s.lang ?? "en"}`)}</td>
-                <td className="hidden px-4 py-2.5 text-muted sm:table-cell">{t("sources.feedCount", { count: feedCount(s.id) })}</td>
-                <td className="px-3 py-2.5 sm:px-4">
+                <td className="hidden px-4 py-3 text-muted sm:table-cell">{s.country}</td>
+                <td className="hidden px-4 py-3 text-muted sm:table-cell">{t(`common.lang.${s.lang ?? "en"}`)}</td>
+                <td className="tabular hidden px-4 py-3 text-muted sm:table-cell">{t("sources.feedCount", { count: feedCount(s.id) })}</td>
+                <td className="px-3 py-3 sm:px-4">
                   <BiasLabel bias={s.bias} />
                 </td>
               </tr>

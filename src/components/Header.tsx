@@ -11,20 +11,19 @@ export async function Header() {
   const t = await getTranslations("nav");
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-card">
-      <div className="container-page flex h-14 items-center gap-3 md:h-16">
+      <div className="container-page flex h-14 items-center gap-2 sm:gap-3 md:h-16">
         <MobileMenu />
-        <Link href="/" className="flex items-center gap-2 text-xl font-black tracking-tight" aria-label="Freedom News">
-          <span className="inline-block h-3 w-3 rounded-sm bg-accent" aria-hidden="true" />
-          Freedom<span className="text-accent">News</span>
+        <Link href="/" className="wordmark tap ml-1 md:ml-0" aria-label="Freedom News" lang="en">
+          Freedom <em>News</em>
         </Link>
-        <nav className="ml-4 hidden md:block" aria-label={t("menu")}>
+        <nav className="ml-6 hidden md:block" aria-label={t("menu")}>
           <NavLinks />
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <div className="hidden lg:block">
             <SearchForm compact />
           </div>
-          <Link href="/search" className="btn px-2 lg:hidden" aria-label={t("search")}>
+          <Link href="/search" className="btn btn-icon lg:hidden" aria-label={t("search")}>
             <SearchIcon />
           </Link>
           <div className="hidden sm:block">
@@ -40,7 +39,7 @@ export async function Header() {
 
 export function SearchIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
     </svg>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { SectionHeading } from "@/components/SectionHeading";
 import { StoryCard } from "@/components/StoryCard";
 import { isCategory } from "@/lib/categories";
 import { pageMetadata } from "@/lib/seo";
@@ -30,14 +29,17 @@ export default async function CategoryPage({ params }: { params: Params }) {
   const [lead, ...rest] = stories;
 
   return (
-    <div className="space-y-6">
-      <SectionHeading title={name}>{t("category.count", { count: stories.length })}</SectionHeading>
+    <div className="space-y-8">
+      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+        <h1 className="display text-[2.25rem] font-semibold text-balance md:text-[3rem]">{name}</h1>
+        <p className="tabular text-sm text-muted">{t("category.count", { count: stories.length })}</p>
+      </header>
       {!lead ? (
-        <p className="card p-8 text-center text-muted">{t("category.empty", { category: name })}</p>
+        <p className="empty p-10">{t("category.empty", { category: name })}</p>
       ) : (
         <>
           <StoryCard story={lead} variant="hero" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((story) => (
               <StoryCard key={story.id} story={story} />
             ))}

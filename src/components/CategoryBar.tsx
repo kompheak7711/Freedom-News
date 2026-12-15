@@ -10,15 +10,22 @@ export function CategoryBar() {
   const pathname = usePathname();
   return (
     <div className="border-t border-line">
-      <nav className="container-page scroll-x py-2" aria-label={t("all")}>
-        <Link href="/" className="chip" data-active={pathname === "/"}>
-          {t("all")}
-        </Link>
-        {CATEGORIES.map((c) => (
-          <Link key={c} href={`/category/${c}`} className="chip" data-active={pathname === `/category/${c}`}>
-            {t(c)}
-          </Link>
-        ))}
+      <nav className="container-page scroll-x gap-1 py-1.5" aria-label={t("all")}>
+        {[{ href: "/", label: t("all") }, ...CATEGORIES.map((c) => ({ href: `/category/${c}`, label: t(c) }))].map(({ href, label }) => {
+          const active = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={`relative inline-flex min-h-10 min-w-11 shrink-0 items-center justify-center rounded-full px-3 text-[0.8125rem] font-medium whitespace-nowrap transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] max-md:min-h-11 ${
+                active ? "bg-ink text-bg" : "text-muted hover:bg-soft hover:text-ink"
+              }`}
+            >
+              {label}
+            </Link>
+          );
+        })}
       </nav>
     </div>
   );

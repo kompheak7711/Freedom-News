@@ -16,9 +16,9 @@ export async function SearchForm({ compact = false, query = "" }: { compact?: bo
         type="search"
         defaultValue={query}
         placeholder={compact ? tNav("searchShort") : t("placeholder")}
-        className={`rounded-lg border border-line bg-bg px-3 text-sm outline-none focus:border-muted ${compact ? "h-9 w-56" : "h-11 flex-1 text-base"}`}
+        className={`min-w-0 rounded-full border border-line bg-bg px-4 text-sm transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] placeholder:text-muted hover:border-muted focus:border-muted ${compact ? "h-10 w-56" : "h-12 flex-1 text-base"}`}
       />
-      <button type="submit" className={`btn ${compact ? "h-9 px-3" : "btn-primary h-11"}`}>
+      <button type="submit" className={`btn ${compact ? "h-10 px-4" : "btn-primary h-12 px-6"}`}>
         {t("button")}
       </button>
     </form>

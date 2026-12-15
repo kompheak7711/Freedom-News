@@ -25,7 +25,7 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <div className="inline-flex rounded-lg border border-line bg-card p-0.5" role="group" aria-label={t("current", { language: t(locale as Locale) })}>
+    <div className="inline-flex rounded-full border border-line bg-soft p-0.5" role="group" aria-label={t("current", { language: t(locale as Locale) })}>
       {LOCALES.map((l) => (
         <button
           key={l}
@@ -35,8 +35,8 @@ export function LanguageSwitcher() {
           lang={l}
           aria-pressed={l === locale}
           title={t("switchTo", { language: t(l) })}
-          className={`rounded-md px-2.5 py-1 text-sm font-semibold transition ${
-            l === locale ? "bg-ink text-bg" : "text-muted hover:text-ink"
+          className={`tap inline-flex min-h-9 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+            l === locale ? "bg-card text-ink shadow-[0_1px_2px_rgb(0_0_0/0.12)]" : "text-muted hover:text-ink"
           }`}
         >
           {l === "en" ? "EN" : "ខ្មែរ"}

@@ -14,8 +14,14 @@ export function MobileMenu() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    // Escape closes the menu, so it works with the keyboard alone.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    if (open) window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -23,50 +29,52 @@ export function MobileMenu() {
     <div className="md:hidden">
       <button
         type="button"
-        className="btn px-2"
+        className="btn btn-icon border-transparent bg-transparent"
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t("nav.closeMenu") : t("nav.menu")}
         onClick={() => setOpen((v) => !v)}
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-        </svg>
+        <span className="burger" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
       </button>
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-14 bottom-0 z-50 overflow-y-auto border-t border-line bg-card p-4">
-          <form action={`/${locale}/search`} method="get" role="search" className="mb-4 flex gap-2" onSubmit={() => setOpen(false)}>
+        <div id="mobile-menu" className="menu-panel fixed inset-x-0 top-14 bottom-0 z-50 overflow-y-auto border-t border-line bg-card px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <form action={`/${locale}/search`} method="get" role="search" className="menu-item mb-2 flex gap-2" onSubmit={() => setOpen(false)}>
             <input
               name="q"
               type="search"
               placeholder={t("nav.searchPlaceholder")}
               aria-label={t("nav.search")}
-              className="h-11 flex-1 rounded-lg border border-line bg-bg px-3 text-base"
+              className="h-12 min-w-0 flex-1 rounded-full border border-line bg-bg px-4 text-base placeholder:text-muted"
             />
-            <button type="submit" className="btn btn-primary">
+            <button type="submit" className="btn btn-primary h-12 px-5">
               {t("nav.search")}
             </button>
           </form>
           <NavLinks vertical onNavigate={() => setOpen(false)} />
-          <h2 className="mt-5 mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("footer.sections")}</h2>
+          <h2 className="kicker mt-6 mb-3">{t("footer.sections")}</h2>
           <ul className="flex flex-wrap gap-2">
             {CATEGORIES.map((c) => (
               <li key={c}>
-                <Link href={`/category/${c}`} className="chip" onClick={() => setOpen(false)}>
+                <Link href={`/category/${c}`} className="chip min-h-11 px-4 text-sm" onClick={() => setOpen(false)}>
                   {t(`categories.${c}`)}
                 </Link>
               </li>
             ))}
           </ul>
-          <ul className="mt-5 space-y-1 border-t border-line pt-4 text-sm">
+          <ul className="mt-6 border-t border-line text-sm">
             <li>
-              <Link href="/sources" className="block py-1 font-semibold" onClick={() => setOpen(false)}>
+              <Link href="/sources" className="link flex min-h-12 items-center font-semibold" onClick={() => setOpen(false)}>
                 {t("nav.sources")}
               </Link>
             </li>
           </ul>
-          <div className="mt-5 border-t border-line pt-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("nav.language")}</p>
+          <div className="mt-2 border-t border-line pt-5">
+            <p className="kicker mb-3">{t("nav.language")}</p>
             <LanguageSwitcher />
           </div>
         </div>

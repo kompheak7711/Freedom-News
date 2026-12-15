@@ -32,12 +32,12 @@ export default async function LocalPage({ params }: { params: Promise<{ locale: 
   const [lead, ...rest] = stories;
 
   return (
-    <div className="space-y-8">
-      <header className="card p-5 md:p-6">
-        <h1 className="text-3xl font-black tracking-tight">{location ? t("local.subtitle", { location: name }) : t("local.chooseTitle")}</h1>
-        <p className="mt-2 text-muted">{t("local.chooseText")}</p>
-        <div className="mt-4">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{location ? t("local.change") : t("local.setLocation")}</p>
+    <div className="space-y-12">
+      <header className="border-b border-line pb-6">
+        <h1 className="display text-[2.25rem] font-semibold text-balance md:text-[3rem]">{location ? t("local.subtitle", { location: name }) : t("local.chooseTitle")}</h1>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{t("local.chooseText")}</p>
+        <div className="mt-6">
+          <p className="kicker mb-3">{location ? t("local.change") : t("local.setLocation")}</p>
           <LocationPicker current={location} />
           {detected && <p className="mt-2 text-xs text-muted">{t("local.detected")}</p>}
         </div>
@@ -47,14 +47,14 @@ export default async function LocalPage({ params }: { params: Promise<{ locale: 
         <section>
           <SectionHeading title={t("local.title")}>{t("local.storiesCount", { count: stories.length })}</SectionHeading>
           {!lead ? (
-            <div className="card p-8 text-center">
-              <p className="font-semibold">{t("local.empty", { location: name })}</p>
+            <div className="empty p-10">
+              <p className="font-semibold text-ink">{t("local.empty", { location: name })}</p>
               {latest.length === 0 && khmer.length === 0 && <p className="mt-2 text-sm text-muted">{t("local.emptyText")}</p>}
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-6">
               <StoryCard story={lead} variant="hero" />
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((story) => (
                   <StoryCard key={story.id} story={story} />
                 ))}
@@ -67,7 +67,7 @@ export default async function LocalPage({ params }: { params: Promise<{ locale: 
       {location && latest.length > 0 && (
         <section>
           <SectionHeading title={t("local.latestFromOutlets", { location: name })}>{t("local.latestFromOutletsText")}</SectionHeading>
-          <ul className="card px-4">
+          <ul className="panel px-4 md:px-5">
             {latest.map((article) => (
               <ArticleRow key={article.id} article={article} />
             ))}
@@ -79,9 +79,9 @@ export default async function LocalPage({ params }: { params: Promise<{ locale: 
         <section>
           <SectionHeading title={t("local.khmerCoverage")}>{t("local.khmerCoverageText")}</SectionHeading>
           {khmer.length === 0 ? (
-            <p className="card p-6 text-center text-muted">{t("local.khmerEmpty")}</p>
+            <p className="empty p-8">{t("local.khmerEmpty")}</p>
           ) : (
-            <ul className="card px-4" lang="km">
+            <ul className="panel px-4 md:px-5" lang="km">
               {khmer.map((article) => (
                 <ArticleRow key={article.id} article={article} />
               ))}
@@ -98,8 +98,8 @@ export default async function LocalPage({ params }: { params: Promise<{ locale: 
           ) : (
             <ul className="flex flex-wrap gap-2">
               {outletsHere.map((o) => (
-                <li key={o.id} className="chip gap-2">
-                  <a href={o.homepage} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                <li key={o.id} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card py-1 pr-1.5 pl-4 text-sm font-medium">
+                  <a href={o.homepage} target="_blank" rel="noopener noreferrer" className="link">
                     {o.name}
                   </a>
                   <BiasLabel bias={o.bias} compact />

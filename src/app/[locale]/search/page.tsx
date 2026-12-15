@@ -29,38 +29,38 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const results = query ? await searchEverything(await getStoryFeed(), query) : null;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <header className="max-w-2xl">
-        <h1 className="text-3xl font-black tracking-tight">{t("search.title")}</h1>
-        <p className="mt-2 text-sm text-muted">{t("search.hint")}</p>
-        <div className="mt-4">
+        <h1 className="display text-[2.25rem] font-semibold text-balance md:text-[3rem]">{t("search.title")}</h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{t("search.hint")}</p>
+        <div className="mt-6">
           <SearchForm query={query} />
         </div>
       </header>
 
       {!results ? (
         <section>
-          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("search.suggestions")}</h2>
+          <h2 className="kicker mb-3">{t("search.suggestions")}</h2>
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((c) => (
-              <Link key={c} href={`/category/${c}`} className="chip">
+              <Link key={c} href={`/category/${c}`} className="chip min-h-10 px-4 text-sm">
                 {t(`categories.${c}`)}
               </Link>
             ))}
           </div>
         </section>
       ) : results.stories.length === 0 && results.articles.length === 0 ? (
-        <p className="card p-8 text-center text-muted">{t("search.none", { query })}</p>
+        <p className="empty p-10">{t("search.none", { query })}</p>
       ) : (
         <>
-          <p className="text-sm text-muted">
+          <p className="tabular text-sm text-muted">
             {t("search.results", { query })} · {t("search.stories", { count: results.stories.length })} ·{" "}
             {t("search.articles", { count: results.articles.length })}
           </p>
           {results.stories.length > 0 && (
             <section>
               <SectionHeading title={t("search.storiesHeading")} />
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {results.stories.map((story) => (
                   <StoryCard key={story.id} story={story} />
                 ))}
@@ -70,7 +70,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
           {results.articles.length > 0 && (
             <section>
               <SectionHeading title={t("search.articlesHeading")} />
-              <ul className="card px-4">
+              <ul className="panel px-4 md:px-5">
                 {results.articles.map((article) => (
                   <ArticleRow key={article.id} article={article} />
                 ))}
